@@ -1,0 +1,5 @@
+fragdata/
+src/radio/*
+!src/radio/.gitkeep
+*.db
+.env
