@@ -1,0 +1,19 @@
+services:
+  fragnest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      - MC_HOST=${MC_HOST:-192.168.1.60}
+      - MC_PORT=${MC_PORT:-25565}
+      - INSTALL_TOKEN=${INSTALL_TOKEN}
+    volumes:
+      - fragdata:/var/www/fragdata
+      - radio:/var/www/html/radio
+
+volumes:
+  fragdata:
+  radio:
